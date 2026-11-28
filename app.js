@@ -162,16 +162,27 @@ updateModel();
 const externalPlayers = {
   sortirovka: "https://www.youtube-nocookie.com/embed/1VM0m9JF6u8",
   aurus: "https://rutube.ru/play/embed/b2decae3e057ceff0c3c89975fc07502/",
+  firstStation: "https://www.m24.ru/b/c/1955177.mp4",
+  mytishchi: "https://rutube.ru/play/embed/1c3cd5898149bea500f0ebe9c2c08026/",
 };
 for (const button of document.querySelectorAll("[data-embed]")) {
   button.addEventListener("click", () => {
-    const frame = document.createElement("iframe");
-    frame.src = externalPlayers[button.dataset.embed];
-    frame.title = button.parentElement.querySelector("h4").textContent;
-    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    button.replaceWith(frame);
-    frame.focus();
+    const url = externalPlayers[button.dataset.embed];
+    const title = button.parentElement.querySelector("h4").textContent;
+    const player = document.createElement(url.endsWith(".mp4") ? "video" : "iframe");
+    player.src = url;
+    if (player instanceof HTMLVideoElement) {
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = "metadata";
+      player.setAttribute("aria-label", title);
+    } else {
+      player.title = title;
+      player.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+    }
+    button.replaceWith(player);
+    player.focus();
   });
 }
