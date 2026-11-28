@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Водородный транспорт и заправки. Исследование московского пилота с картой площадок, сценариями окупаемости и первоисточниками.">
+  <meta name="theme-color" content="#071b2b">
+  <title>Водород. Москва — от топлива к заправочной станции</title>
+  <link rel="preload" as="image" href="./assets/depot.jpg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#" aria-label="Водород. Москва, к началу"><span class="brand-icon">H₂</span><span>Водород. Москва</span></a>
+      <nav aria-label="Разделы сайта">
+        <a href="#technology">Технология</a><a href="#moscow">Москва</a><a href="#economics">Экономика</a><a href="#media">Видео</a>
+      </nav>
+      <a class="header-action" href="#roadmap">План пилота</a>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-index"><span></span> Транспорт и инфраструктура Москвы</p>
+          <h1 id="hero-title">Водородное<br>топливо</h1>
+          <p class="hero-lead">Как работает водородный транспорт и при какой загрузке первая станция для московского автопарка может окупиться.</p>
+          <div class="hero-actions">
+            <a class="button accent" href="#economics">Рассчитать окупаемость</a>
+            <a class="button glass" href="#moscow">Открыть схему пилотов</a>
+          </div>
+        </div>
+        <span class="hero-credit">Иллюстрация возможного депо</span>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap facts-grid">
+        <div><strong>33,3 <small>кВт·ч/кг</small></strong><span>Низшая теплота сгорания H₂ <a href="#src-doe" aria-label="Источник 1">[1]</a></span></div>
+        <div><strong>350 <small>и</small> 700 <small>бар</small></strong><span>Распространённые классы заправки <a href="#src-iso" aria-label="Источник 2">[2]</a></span></div>
+        <div><strong>2 <small>площадки</small></strong><span>Подтверждённые пилоты в Подмосковье <a href="#moscow" aria-label="Схема пилотов">[3]</a></span></div>
+      </div>
+    </div>
+
+    <section class="section wrap" id="technology">
+      <div class="section-heading">
+        <span class="section-label">Технология</span>
+        <h2>Один газ, два<br>типа силовой установки</h2>
+      </div>
+      <div class="editorial">
+        <figure class="editorial-photo"><img src="./assets/fuel-cell.jpg" width="1350" height="760" loading="lazy" alt="Пластины и металлические торцы топливного элемента в лаборатории"><figcaption>Стек топливных элементов. Иллюстрация.</figcaption></figure>
+        <div class="editorial-text">
+          <p class="big-copy">Водород хранит энергию. Его можно использовать в топливном элементе или сжигать в двигателе.</p>
+          <dl class="engine-list">
+            <div><dt>Топливный элемент <abbr title="Fuel Cell Electric Vehicle">FCEV</abbr></dt><dd>Реакция водорода с кислородом вырабатывает ток. Колёса приводит электромотор. На борту выделяются вода и тепло. Небольшая батарея помогает при разгоне и принимает энергию торможения.</dd></div>
+            <div><dt>Водородный ДВС <abbr title="Hydrogen Internal Combustion Engine">H₂-ICE</abbr></dt><dd>Водород сгорает в цилиндрах и вращает коленвал. При высоких температурах образуются оксиды азота, поэтому важны контроль горения и очистка выхлопа.</dd></div>
+          </dl>
+          <p class="note">Климатический эффект зависит от производства водорода, доставки и энергии на сжатие. Электролизу нужна электроэнергия, а производство из природного газа без улавливания выбрасывает CO₂. <a href="#src-doe">Источники по технологии</a></p>
+        </div>
+      </div>
+      <details class="inline-detail"><summary>Как проверять ролики про HHO и «двигатели на воде»</summary><p>HHO обычно называют смесь водорода и кислорода, полученную электролизом. Электролиз требует внешней энергии. Чтобы оценить заявления об экономии от бортового электролизёра, запрашивайте независимый стендовый тест с полным энергобалансом, расходом топлива на одинаковом цикле и измерением выбросов. Демонстрация пламени сама по себе даёт только наблюдение горения.</p></details>
+    </section>
+
+    <section class="station section" id="stations">
+      <div class="wrap">
+        <div class="section-heading wide-heading"><div><span class="section-label">Заправка</span><h2>Как топливо<br>попадает в бак</h2></div><p>Станция принимает привозной водород или производит его на месте. Компоновку определяют качество топлива, суточный спрос и пики выдачи.</p></div>
+        <ol class="flow" aria-label="Схема водородной заправки">
+          <li><span class="flow-number">01</span><h3>Подача и контроль</h3><p>Приём от поставщика или местное производство. Контроль чистоты газа.</p></li>
+          <li><span class="flow-number">02</span><h3>Сжатие</h3><p>Компрессор повышает давление газообразного водорода.</p></li>
+          <li><span class="flow-number">03</span><h3>Буфер</h3><p>Запас в ёмкостях сглаживает пики. При необходимости газ охлаждают перед выдачей.</p></li>
+          <li><span class="flow-number">04</span><h3>Выдача</h3><p>Колонка контролирует подачу и учёт массы по протоколу конкретного транспорта.</p></li>
+        </ol>
+        <p class="diagram-caption">Функциональная схема газовой станции. <a href="#src-iso">ISO 19880-1 и российские стандарты</a></p>
+        <div class="types">
+          <article><h3>Привозной газ</h3><p>Подходит для проверки спроса у депо. Смета зависит от плеча доставки, тарифа, запаса и доступности резервного поставщика.</p></article>
+          <article><h3>Электролиз на месте</h3><p>Требует подключения, воды и договора на электроэнергию. При ориентире 55 кВт·ч/кг выпуск 500 кг занимает 27,5 МВт·ч в сутки до сжатия и охлаждения на станции.</p></article>
+          <article><h3>Привозной жидкий H₂</h3><p>Имеет смысл проверять при большом стабильном потоке. Нужны криогенная цепочка, подтверждённый поставщик и оценка потерь.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="moscow">
+      <div class="section-heading wide-heading"><div><span class="section-label">Москва и область</span><h2>Где уже<br>проверяли технологию</h2></div><p>В открытых источниках подтверждены испытательные объекты области. Доступную для клиентов водородную заправку в границах Москвы подтвердить не удалось.</p></div>
+      <div class="map-layout">
+        <div class="map" id="map" aria-label="Условная схема Москвы и двух пилотных объектов Подмосковья">
+          <span class="map-north" aria-hidden="true">↑ С</span>
+          <span class="map-ring" aria-hidden="true"></span><span class="map-ring outer" aria-hidden="true"></span>
+          <span class="map-road road-a" aria-hidden="true"></span><span class="map-road road-b" aria-hidden="true"></span><span class="map-road road-c" aria-hidden="true"></span>
+          <button class="pin" style="--x:49%;--y:21%" type="button" data-location="dmitrov" aria-pressed="true"><span></span>Дмитровский округ</button>
+          <button class="pin pin-east" style="--x:71%;--y:47%" type="button" data-location="cherno" aria-pressed="false"><span></span>Черноголовка</button>
+          <button class="pin pin-city" style="--x:42%;--y:68%" type="button" data-location="city" aria-pressed="false"><span></span>Москва</button>
+          <span class="map-caption">Схема расположения</span>
+        </div>
+        <div class="map-info" id="map-info" aria-live="polite">
+          <p class="map-status" id="place-status">Испытательная площадка</p>
+          <h3 id="place-title">Полигон НАМИ</h3>
+          <p id="place-text">Контейнерная станция установлена на Дмитровском автополигоне в 2024 году. Подрядчик указывает выдачу 35/70 МПа и номинальную производительность 50 кг/сут. В 2025 году сообщил о заправке опытного автобуса КАМАЗ.</p>
+          <a id="place-source" href="https://apa-kandt.ru/projects/vzs-fgup-nami/" target="_blank" rel="noopener">Карточка проекта у подрядчика</a>
+        </div>
+      </div>
+      <div class="moscow-decision"><h3>Первый клиент — парк с предсказуемыми рейсами</h3><p>Кандидаты для проверки спроса — автобусное депо, коммунальный парк или грузовой терминал. Для каждого нужны реальный парк машин, возврат к базе, окно заправки, подъезд транспорта с водородом и резервный план на случай простоя. Публичную станцию имеет смысл считать после появления спроса от нескольких парков.</p></div>
+    </section>
+
+    <section class="section finance" id="economics">
+      <div class="wrap">
+        <div class="section-heading wide-heading"><div><span class="section-label">Инвестиционная модель</span><h2>Загрузка решает<br>экономику станции</h2></div><p>Сценарий для закрытого депо с привозным водородом. Подставьте условия поставщика и парка, чтобы увидеть порог продаж, срок окупаемости и NPV.</p></div>
+        <div class="calculator">
+          <form id="investment">
+            <div class="calc-top"><h3>Условия сценария</h3><button class="text-button" type="reset">Сбросить</button></div>
+            <div class="presets" role="group" aria-label="Сценарии загрузки"><button type="button" data-load="20" aria-pressed="false">20%</button><button type="button" data-load="50" aria-pressed="true">50%</button><button type="button" data-load="75" aria-pressed="false">75%</button></div>
+            <div class="field-grid">
+              <label>Инвестиции, млн ₽ <input name="capex" type="number" value="300" min="0" step="0.1" required></label>
+              <label>Выдача, кг/сутки <input name="capacity" type="number" value="500" min="1" step="1" required></label>
+              <label>Загрузка, % <input name="utilization" type="number" value="50" min="0" max="100" step="1" required></label>
+              <label>Рабочих дней в год <input name="days" type="number" value="330" min="1" max="366" step="1" required></label>
+              <label>Цена продажи, ₽/кг <input name="price" type="number" value="1150" min="0" step="1" required></label>
+              <label>Доставленный H₂, ₽/кг <input name="fuel" type="number" value="650" min="0" step="1" required></label>
+              <label>Переменные, ₽/кг <input name="variable" type="number" value="50" min="0" step="1" required></label>
+              <label>Постоянные, млн ₽/год <input name="fixed" type="number" value="15" min="0" step="0.1" required></label>
+              <label>Дисконтирование, % <input name="discount" type="number" value="15" min="0" max="100" step="0.1" required></label>
+              <label>Горизонт NPV, лет <input name="horizon" type="number" value="10" min="1" max="40" step="1" required></label>
+            </div>
+          </form>
+          <div class="calc-result" aria-live="polite">
+            <p class="result-label">Простая окупаемость</p>
+            <p class="payback" id="payback">13,6 <small>года</small></p>
+            <dl class="result-metrics">
+              <div><dt>Продажи в год</dt><dd id="sales">82,5 т</dd></div>
+              <div><dt>Операционный результат</dt><dd id="surplus">22,1 млн ₽/год</dd></div>
+              <div><dt>Операционная безубыточность</dt><dd id="break-even">102 кг/сут</dd></div>
+              <div><dt>Цель: 7 лет окупаемости</dt><dd id="target">390 кг/сут</dd></div>
+              <div><dt>NPV на заданном горизонте</dt><dd id="npv">−189 млн ₽</dd></div>
+            </dl>
+            <p class="chart-label">Результат при разных загрузках, млн ₽/год</p>
+            <div id="scenario-chart" class="scenario-chart" role="img"></div>
+            <p class="model-status" id="model-status">Отрицательный NPV при выбранной ставке.</p>
+          </div>
+        </div>
+        <details class="inline-detail"><summary>Формулы и ограничения</summary><p>Продажи = кг/сутки × рабочие дни × загрузка. Маржа на кг = цена продажи − доставленный H₂ − переменные расходы. Операционный результат = продажи × маржа − постоянные расходы. Простая окупаемость = инвестиции ÷ положительный операционный результат. NPV дисконтирует одинаковый годовой результат на конец каждого года, с CAPEX в нулевом году.</p><p>Условия в рублях без НДС заданы для иллюстрации. Модель предполагает выход на стабильную загрузку сразу после инвестиций. В ней отсутствуют долг, налог на прибыль, инфляция, оборотный капитал, замены оборудования, субсидии и остаточная стоимость. Технические простои учитывайте в рабочих днях, спрос в доступные дни — в загрузке. Суточные пороги округляются вверх.</p></details>
+
+        <div class="investment-check">
+          <article><strong>≈ 19 автобусов</strong><p>При 220 км за рабочий день и расходе 9,6 кг/100 км парк из 19 машин потребит около 400 кг в день. Это выше расчётного порога для простой окупаемости за семь лет. Расход взят из заявленных запаса и пробега опытного КАМАЗ-6290, поэтому на маршруте его нужно замерить. <a href="https://vestikamaza.ru/posts/kamaz_pokazal_prototipy_na_vodorode_nulevoj_vyhlop_i_500_km_bez_zapravki/">Данные прототипа</a></p></article>
+          <article><strong>≈ 110 ₽/км</strong><p>Только топливо при 1 150 ₽/кг и том же расходе. Парку также придётся учесть цену машин, обслуживание, резервный транспорт и простой. При загрузке 50% каждые 100 ₽/кг изменения маржи меняют годовой результат станции на 8,25 млн ₽.</p></article>
+        </div>
+        <div class="benchmarks">
+          <div><h3>Сколько стоят похожие проекты</h3><p>Сопоставляйте состав сметы, производительность, год оценки, НДС и местные условия.</p></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Ориентир</th><th scope="col">Конфигурация</th><th scope="col">Оценка</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://moibiz36.ru/wp-content/uploads/2024/07/Prezentaciya.pdf" target="_blank" rel="noopener">INZARUS, 2024</a></th><td>Две концепции с риформингом газа, 100 и 1 000 кг/сутки</td><td>235 и 423 млн ₽ с НДС</td></tr>
+              <tr><th scope="row"><a href="https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/21002-hydrogen-fueling-station-cost.pdf" target="_blank" rel="noopener">DOE, 2021</a></th><td>Среднее по 111 заявкам на станции H70 в Калифорнии, 1 240 кг/сутки</td><td>$1,9 млн</td></tr>
+              <tr><th scope="row"><a href="https://docs.nlr.gov/docs/fy24osti/88818.pdf" target="_blank" rel="noopener">NREL, 2024</a></th><td>Модель H70, 2 000 кг/сутки. Привозной жидкий H₂ или газ от соседнего завода</td><td>$5,92 и $11 млн в ценах 2022 г.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="roadmap">
+      <div class="section-heading wide-heading"><div><span class="section-label">Запуск пилота</span><h2>От маршрута<br>до решения о стройке</h2></div><p>Проверьте спрос, топливо и площадку до заказа основного оборудования. Каждый этап должен дать документ или метрику для следующего решения.</p></div>
+      <ol class="roadmap">
+        <li><h3>Собрать профиль парка</h3><p>Пробег по сменам, сезонный расход, окна заправки, совместимость машин, стоимость простоя. Сравнить совокупную стоимость владения с батарейным и дизельным парком на тех же маршрутах. <a href="#src-tco">Методика TCO</a></p><span>Результат: кг/сутки, пиковый час и ₽/км</span></li>
+        <li><h3>Проверить предложения</h3><p>Согласовать минимальный гарантированный объём с якорным парком. Запросить у поставщиков цену доставленного H₂, чистоту, резервную поставку, смету станции и условия сервиса. Разнести CAPEX по оборудованию, участку, сетям, стройке и вводу.</p><span>Результат: обязательства по объёму и две сопоставимые сметы</span></li>
+        <li><h3>Проверить участок и согласования</h3><p>Уточнить право на участок, допустимое использование, ограничения и доступ к сетям. С проектировщиком проверить пожарные требования, статус опасного производственного объекта и применимые требования к оборудованию. <a href="#src-rules">Российские нормы</a></p><span>Результат: схема размещения, маршрут согласований и бюджет</span></li>
+        <li><h3>Провести пилотную эксплуатацию</h3><p>Измерять выданные кг, техническую доступность, стоимость водорода на колонке и расход парка по сезонам. Сверить фактические значения с контрактами и обновить модель перед расширением.</p><span>Результат: фактическая себестоимость и решение о масштабе</span></li>
+      </ol>
+      <div class="pilot-check">
+        <article><h3>Что финансировать первым</h3><p>Средства предпроектной стадии нужны на проверку спроса, независимую оценку участка и предложения поставщиков. Деньги на стройку имеет смысл привлекать после договора с парком, сметы и проверки разрешительной схемы. Оборотное финансирование считать отдельно по запасу топлива и срокам платежей. Субсидии включать в отдельный сценарий после подтверждения условий программы.</p></article>
+        <article><h3>С кем проверять гипотезу</h3><p>Оператор парка подтверждает маршруты, машины и объём. НАМИ и КАМАЗ дают ориентиры по испытаниям. Для сравнения конфигураций изучите опыт <a href="https://apa-kandt.ru/projects/vzs-fgup-nami/">АПА-КАНДТ</a> и <a href="https://vodorod.pro/vodorodnye-zapravochnye-stancii">«Поликом»</a>. Поставщик H₂ подтверждает спецификацию, график и резерв. Проектировщик проверяет участок и требования к конкретной мощности.</p></article>
+      </div>
+    </section>
+
+    <section class="section media" id="media">
+      <div class="wrap">
+        <div class="section-heading wide-heading"><div><span class="section-label">Видеотека</span><h2>Водород в кадре</h2></div><p>Иллюстрация пилота, работа топливного элемента и демонстрационная заправка.</p></div>
+        <div class="media-grid">
+          <figure class="media-feature"><video controls playsinline preload="none" poster="./assets/depot.jpg" src="./assets/depot.mp4" aria-label="Концепт водородной заправки при депо"></video><figcaption><strong>Заправка при депо</strong><span>Визуализация · ImageGen и Seedance</span></figcaption></figure>
+          <figure><video controls playsinline preload="none" poster="./assets/fuel-cell.jpg" src="./assets/fuel-cell.mp4" aria-label="Визуализация стека топливных элементов"></video><figcaption><strong>Топливный элемент крупным планом</strong><span>Визуализация · ImageGen и Seedance</span></figcaption></figure>
+          <figure><video controls playsinline preload="none" poster="./assets/doe-cell.jpg" src="./assets/doe-cell.mp4" aria-label="Energy 101, технология топливных элементов"></video><figcaption><strong>Как работает топливный элемент</strong><a href="https://commons.wikimedia.org/wiki/File:Energy_101-_Fuel_Cell_Technology.webm" target="_blank" rel="noopener">U.S. Department of Energy · EN</a></figcaption></figure>
+          <figure><video controls playsinline preload="none" poster="./assets/doe-station.jpg" src="./assets/doe-station.mp4" aria-label="Демонстрационная водородная станция"></video><figcaption><strong>Демонстрационная станция</strong><a href="https://commons.wikimedia.org/wiki/File:D.C._Hydrogen_Fuel_Station_Demonstration_Facility.webm" target="_blank" rel="noopener">U.S. Department of Energy · EN</a></figcaption></figure>
+        </div>
+        <div class="archive-public" id="library">
+          <h3>Ролики из подборки</h3>
+          <p>Выпуски, найденные по названиям. Даты относятся к публикациям, а характеристики опытных машин могут меняться между поколениями.</p>
+          <div class="embed-grid">
+            <article class="embed-card">
+              <h4>Всё о водороде. Водородный транспорт</h4>
+              <button type="button" data-embed="sortirovka">Открыть плеер YouTube</button>
+              <a href="https://www.youtube.com/watch?v=1VM0m9JF6u8" target="_blank" rel="noopener">«Сортировочная»</a>
+            </article>
+            <article class="embed-card">
+              <h4>Аурус Сенат на водороде: мы поездили!</h4>
+              <button type="button" data-embed="aurus">Открыть плеер RUTUBE</button>
+              <a href="https://rutube.ru/video/b2decae3e057ceff0c3c89975fc07502/" target="_blank" rel="noopener">«За рулём»</a>
+            </article>
+          </div>
+          <ul class="archive-links">
+            <li><a href="https://www.m24.ru/shows1/179/636228" target="_blank" rel="noopener">Первая автономная водородная заправочная станция</a> · «Москва 24», репортаж 2023 года</li>
+            <li><a href="https://www.youtube.com/watch?v=mFGwyM5Z_Dk" target="_blank" rel="noopener">Научные сенсации. Водородное будущее</a> · документальный выпуск</li>
+            <li><a href="https://www.youtube.com/watch?v=Nq9YfAkGCrw" target="_blank" rel="noopener">Toyota Mirai 2021: авто будущего?</a> · видеообзор</li>
+            <li><a href="https://truck-and-bus.ru/video/vodorobus-kamaz-6290-elektrobus-s-vodorodnoy-toplivnoy-sistemoy/" target="_blank" rel="noopener">КАМАЗ-6290: водоробус</a> · видео с презентации</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap sources" id="sources">
+      <div class="section-heading"><span class="section-label">Проверка фактов</span><h2>Первоисточники</h2></div>
+      <div class="sources-grid">
+        <article id="src-doe"><h3>[1] Водород и транспорт</h3><p><a href="https://afdc.energy.gov/fuels/properties">Теплота сгорания, AFDC</a> · <a href="https://afdc.energy.gov/vehicles/how-do-fuel-cell-electric-cars-work">Схема FCEV, AFDC</a> · <a href="https://afdc.energy.gov/fuels/hydrogen-basics">Применение водорода, AFDC</a> · <a href="https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis">Технические данные электролиза, DOE</a> · <a href="https://www.iea.org/reports/global-hydrogen-review-2026/demand">Мировой спрос, IEA 2026</a></p></article>
+        <article id="src-iso"><h3>[2] Заправка и протоколы</h3><p><a href="https://www.iso.org/standard/71940.html">ISO 19880-1</a> · <a href="https://protect.gost.ru/gost/details/79a788b5-840b-4536-b382-2386197f4e2f">ГОСТ Р 55226-2012</a> · <a href="https://protect.gost.ru/gost/details/75ebb325-460a-441e-a5c7-ab74bf586b87">ГОСТ Р 70677-2023, 35 МПа</a></p></article>
+        <article id="src-rules"><h3>Площадка и регулирование</h3><p><a href="https://protect.gost.ru/sp/details/a97eafdf-3db7-41f2-b198-6cfe36e6b3dc">СП 156.13130.2014</a> · <a href="https://www.mos.ru/upload/documents/files/8368/PostanovleniePravitelstvaRFot03092025N1363Oregis.pdf">Постановление №1363, регистрация ОПО</a> · <a href="https://minenergo.gov.ru/upload/iblock/d6a/Energostrategiya-RF-do-2050-goda.pdf">Энергостратегия России до 2050 года</a></p></article>
+        <article id="src-tco"><h3>Данные по паркам и станциям</h3><p><a href="https://www.nrel.gov/docs/fy23osti/78345.pdf">Эксплуатация автобусов AC Transit, NREL</a> · <a href="https://theicct.org/publication/total-cost-ownership-trucks-europe-nov23/">Сравнение стоимости владения грузовиками, ICCT</a> · <a href="https://www.energy.ca.gov/publications/2026/joint-agency-staff-report-assembly-bill-126-2025-annual-assessment-hydrogen">Доступность станций Калифорнии, CEC/CARB</a></p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-icon">H₂</span><span>Водород. Москва</span></a><p>Исследование для обсуждения пилота · 28 ноября 2026</p><a href="#sources">К источникам</a></div></footer>
+</body>
+</html>
